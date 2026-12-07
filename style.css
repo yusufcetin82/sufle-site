@@ -10,4 +10,17 @@ a { color: var(--accent); }
 nav { margin-bottom: 36px; }
 nav a { margin-right: 18px; text-decoration: none; }
 
-nav a.lang { float: right; margin-right: 0; color: var(--dim); }
+/* Language menu: every page lists every language (tools/site-langs.py writes it). */
+nav { position: relative; }
+.langs { float: right; position: relative; color: var(--dim); }
+[dir="rtl"] .langs { float: left; }
+.langs summary { cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::before { content: "🌐 "; }
+.langs summary::after { content: " ▾"; font-size: 12px; }
+.langs > div { position: absolute; inset-inline-end: 0; top: 30px; z-index: 2; min-width: 230px;
+  display: flex; flex-direction: column; padding: 8px 0; background: #18181c;
+  border: 1px solid #2c2c33; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+nav .langs > div a { margin: 0; padding: 6px 16px; color: var(--fg); }
+.langs > div a:hover { background: #24242a; }
+.langs > div a[aria-current] { color: var(--accent); }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yusufcetin82.github.io/sufle-site/sitemap.xml
